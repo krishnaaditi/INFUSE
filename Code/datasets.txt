@@ -1,0 +1,30 @@
+Trainning data 
+....................................
+RLHF-V
+
+git clone https://github.com/RLHF-V/RLHF-V.git
+
+Inference Data 
+..................................................
+HallusionBench
+git clone https://github.com/tianyi-lab/HallusionBench.git(data+scripts)
+git clone https://huggingface.co/datasets/rayguan/HallusionBench(Just Data)
+
+AMBER
+git clone https://github.com/junyangwang0410/AMBER.git
+
+MMHal-Bench
+
+git clone https://huggingface.co/datasets/Shengcao1006/MMHal-Bench
+
+COCO
+wget http://images.cocodataset.org/zips/train2014.zip
+wget http://images.cocodataset.org/zips/val2014.zip
+wget http://images.cocodataset.org/annotations/annotations_trainval2014.zip
+
+ObjHal-Bench
+wget https://raw.githubusercontent.com/RLHF-V/RLHF-V/main/eval/data/obj_halbench_300_with_image.jsonl \
+    -O /data/playground/data/obj_halbench_300_with_image.jsonl
+
+
+
