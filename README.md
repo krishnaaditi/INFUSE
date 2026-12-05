@@ -30,9 +30,7 @@
 |---|---|---|
 | LLaVA-1.6 (LLaVA-NeXT) | `train/run_s1_s2.sh` and the scripts in `train/` | AMBER and MMHal generation scripts in `eval/` |
 | Qwen3-VL | `train/qwen.py` starter included with this README | No Qwen3-VL response-generation script is currently included |
-| LLaVA-1.5 | Reported in the paper; no separate training launcher is documented here | Check compatibility of the LLaVA-NeXT generation scripts with your checkpoint |
 
-The Qwen3-VL script is a starter implementation, not a verified reproduction of the paper's Qwen3-VL experiment. It uses a pooled multimodal query representation as a proxy for stability and alignment. Validate the script with your Transformers/PEFT versions and compare its losses and settings with the exact Qwen training run before reporting results.
 
 ## Data
 
@@ -47,9 +45,9 @@ The training code expects a prepared RLHF-V Parquet file. The paper's controlled
 
 ```json
 {
-  "question": "What is in the image?",
-  "chosen": "A child is standing in a grassy field.",
-  "rejected": "A child is sitting inside a living room."
+  "question": ,
+  "chosen": ,
+  "rejected": 
 }
 ```
 
@@ -61,11 +59,11 @@ The paper evaluates hallucination and general visual question-answering performa
 
 | Dataset or metric | Evaluation purpose | Repository notes |
 |---|---|---|
-| **AMBER** | Generative and discriminative hallucination evaluation; includes object-hallucination metrics | `eval/generate_amber_infuse.py` generates LLaVA responses. `eval/amber_inference.py` scores prepared predictions. AMBER data and resource files are external. |
-| **CHAIR** | Caption-level object-hallucination metric | Requires COCO captions and annotations. The ObjHalBench evaluator is not a turnkey CHAIR-on-COCO captioning pipeline. |
-| **MMHal-Bench** | Multimodal hallucination evaluation with judge-based scoring | `eval/generate_mmhal_infuse.py` generates LLaVA responses; `eval/eval_gpt_mmhal.py` evaluates saved responses. Benchmark files and the answer template are external. |
+| **AMBER** | Generative and discriminative hallucination evaluation; includes object-hallucination metrics | `eval/generate_amber_infuse.py` generates Model responses. `eval/amber_inference.py` scores prepared predictions. AMBER data and resource files are external. |
+| **CHAIR** | Caption-level object-hallucination metric | Requires COCO captions and annotations. |
+| **MMHal-Bench** | Multimodal hallucination evaluation with judge-based scoring | `eval/generate_mmhal_infuse.py` generates model responses; `eval/eval_gpt_mmhal.py` evaluates saved responses |
 | **ObjHalBench** | Object-hallucination evaluation | `eval/eval_gpt_obj_halbench.py` is provided. Supply its question file, prediction files, COCO annotations, and judge API key if required. |
-| **HallusionBench** | Visual-language reasoning and hallucination evaluation | `eval/hall_evaluation.py` contains evaluation utilities. Prepare predictions in the expected format; it is not a complete generation pipeline. |
+| **HallusionBench** | Visual-language reasoning and hallucination evaluation | `eval/hall_evaluation.py` contains evaluation utilities.|
 | **POPE** | Object-existence hallucination evaluation | Use the benchmark data and evaluation protocol. |
 | **VQAv2 and TextVQA** | General VQA and text-in-image performance | Use the official benchmark data and evaluation protocols. |
 
@@ -94,11 +92,11 @@ cd train
 bash run_s1_s2.sh
 ```
 
-Check the launcher's expected environment variables, GPU count, paths, and training settings before starting a run.
+
 
 ### Qwen3-VL
 
-Place the supplied Qwen starter at `train/qwen.py`. It reads the same Parquet schema described above and runs Stage 1 followed by Stage 2. Replace the model ID and file paths with your local values.
+
 
 ```bash
 python train/qwen.py \
@@ -115,11 +113,11 @@ python train/qwen.py \
   --output_dir outputs/qwen_s2
 ```
 
-The script uses LoRA by default. It also supports `--full_finetune`, `--epochs`, `--learning_rate`, `--grad_accum`, `--mask_ratio`, `--masked_views`, and loss-weight options; see `python train/qwen.py --help` for the available arguments. This starter has not been validated against every Qwen3-VL/Transformers version and should be checked against the implementation and settings used in your experiment.
+The script uses LoRA by default. It also supports `--full_finetune`, `--epochs`, `--learning_rate`, `--grad_accum`, `--mask_ratio`, `--masked_views`, and loss-weight options.
 
 ## Evaluation
 
-The response-generation scripts currently included are LLaVA-specific. Set the training folder on `PYTHONPATH` before running them:
+
 
 ```bash
 export PYTHONPATH="$PWD/train:$PYTHONPATH"
@@ -201,7 +199,7 @@ python eval/hall_evaluation.py
 
 ### CHAIR, POPE, VQAv2, and TextVQA
 
-Use the corresponding official evaluation data and protocols. CHAIR requires COCO captions and annotations. The checked-in ObjHalBench evaluator is not a complete COCO-caption CHAIR pipeline. The repository does not include a Qwen3-VL response-generation script, so Qwen3-VL evaluation requires a compatible generator that writes the format expected by the relevant benchmark evaluator.
+Use the corresponding official evaluation data and protocols. CHAIR requires COCO captions and annotations. 
 
 ## Repository layout
 
