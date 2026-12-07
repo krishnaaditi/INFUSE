@@ -191,7 +191,7 @@ Check `eval/eval_gpt_obj_halbench.py` for the expected prediction format and opt
 
 ### HallusionBench
 
-`eval/hall_evaluation.py` expects a prepared `HallusionBench_result.json`; its prediction-generation function is a placeholder. Prepare predictions in the expected format and configure the input/output paths in the script before running:
+`eval/hall_evaluation.py` expects a prepared `HallusionBench_result.json`.
 
 ```bash
 python eval/hall_evaluation.py
